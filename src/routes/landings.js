@@ -20,7 +20,7 @@ const landingService = require('../services/landingService')
  */
 router.get('/', (req, res, next) => {
   try {
-    res.json(landingService.getAllLandings())
+    res.json(landingService.getAllLandings(req.query.client))
   } catch (err) {
     next(err)
   }

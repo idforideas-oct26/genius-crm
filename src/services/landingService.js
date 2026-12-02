@@ -1,8 +1,12 @@
 const db = require('../data/db')
 const templateService = require('./templateService')
 
-function getAllLandings() {
-  return db.landings.map(landing => ({
+function getAllLandings(client) {
+  const landings = client
+    ? db.landings.filter(landing => landing.client === client)
+    : db.landings
+
+  return landings.map(landing => ({
     ...landing,
     leadCount: 0
   }))
