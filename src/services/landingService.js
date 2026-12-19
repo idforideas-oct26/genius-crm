@@ -12,6 +12,13 @@ function getAllLandings(client) {
   }))
 }
 
+function getLandingsSummary() {
+  return db.landings.map(landing => ({
+    landingId: landing.id,
+    leadCount: db.leads.filter(lead => lead.landingId === landing.id).length
+  }))
+}
+
 function getLandingById(id) {
   const landing = db.landings.find(l => l.id === Number(id))
   if (!landing) {
@@ -77,4 +84,4 @@ function createLead(landingId, data) {
   return lead
 }
 
-module.exports = { getAllLandings, getLandingById, createLanding, getLandingPreview, getLeadsByLanding, createLead }
+module.exports = { getAllLandings, getLandingsSummary, getLandingById, createLanding, getLandingPreview, getLeadsByLanding, createLead }

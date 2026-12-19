@@ -28,6 +28,36 @@ router.get('/', (req, res, next) => {
 
 /**
  * @swagger
+ * /api/landings/summary:
+ *   get:
+ *     summary: Obtener el conteo de leads por landing
+ *     tags: [Landings]
+ *     responses:
+ *       200:
+ *         description: Conteo de leads para cada landing
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   landingId:
+ *                     type: integer
+ *                   leadCount:
+ *                     type: integer
+ */
+
+router.get('/summary', (req, res, next) => {
+  try {
+    res.json(landingService.getLandingsSummary())
+  } catch (err) {
+    next(err)
+  }
+})
+
+/**
+ * @swagger
  * /api/landings/{id}:
  *   get:
  *     summary: Obtener una landing por ID
